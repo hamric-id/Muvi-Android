@@ -15,16 +15,16 @@ Developed using Android Studio Quail 1 2026.1.1 Patch 2:
 |-----------|--------------|
 | ![Genres Screen](screenshots/genres_screen.png) | ![Movies Screen](screenshots/movies_screen.png) |
 
+| Details | Reviews |
+|-----------|--------------|
+| ![Details Screen](screenshots/details_screen.png) | ![Reviews UI](screenshots/reviews_UI.png) |
+
+
 - Caching Genres ID, preview image link, genre name on Room Database
 - Pull to Refresh
-- Multi Module
-- Jetpack Compose
-- Dagger-Hilt 
-- Unit Test
-- Retrofit + Okhttp
-- Reactive Programming (Flow)
-- Youtube Player
-- ProGuard rules
+- Animation on Loading and smooth transition when fold & unfold review
+- Play Trailer Video inside App (Video Player)
+
 
 ## 🚀 Getting Started
 1. Clone the Repository
