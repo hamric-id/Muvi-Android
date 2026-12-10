@@ -13,9 +13,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.hamric.core.model.GenreFilter
 import com.hamric.feature.genres.presentation.ui.GenresScreen
+import com.hamric.feature.movies.presentation.ui.MoviesScreen
 import com.hamric.muvi.ui.theme.MuviTheme
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.MutableStateFlow
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -60,7 +63,25 @@ fun MufiNavigation() {
             val genreId = backStackEntry.arguments?.getInt("genreId") ?: 0
             val genreName = backStackEntry.arguments?.getString("genreName") ?: ""
 
-            print("pressed to movies screen with genre $genreName")
+            MoviesScreen(
+                genreFilter = MutableStateFlow(GenreFilter(setOf(genreId))),
+                title = genreName + " Movies",
+                onBack = { navController.popBackStack() },
+                onMovieClick = { movie ->
+                    navController.navigate("details/${movie.id}")
+                }
+            )
+        }
+
+        composable(
+            route = "details/{movieId}",
+            arguments = listOf(
+                navArgument("movieId") { type = NavType.IntType }
+            )
+        ) { backStackEntry ->
+            val movieId = backStackEntry.arguments?.getInt("movieId") ?: 0
+
+            print("opening detail movie screen $movieId")
         }
 
     }
