@@ -3,17 +3,24 @@ package com.hamric.muvi
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.hamric.core.model.GenreFilter
+import com.hamric.feature.details.presentation.ui.MovieDetailScreen
+import com.hamric.feature.details.presentation.ui.YouTubePlayer
 import com.hamric.feature.genres.presentation.ui.GenresScreen
 import com.hamric.feature.movies.presentation.ui.MoviesScreen
 import com.hamric.muvi.ui.theme.MuviTheme
@@ -81,7 +88,43 @@ fun MufiNavigation() {
         ) { backStackEntry ->
             val movieId = backStackEntry.arguments?.getInt("movieId") ?: 0
 
-            print("opening detail movie screen $movieId")
+            MovieDetailScreen(
+                movieId = movieId,
+                onBack = { navController.popBackStack() },
+                onTrailerClick = { video ->
+                    navController.navigate("trailer/${video.key}")
+                }
+            )
+        }
+
+        composable(
+            route = "trailer/{videoKey}",
+            arguments = listOf(
+                navArgument("videoKey") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+            val videoKey = backStackEntry.arguments?.getString("videoKey") ?: ""
+            Box(
+                modifier = Modifier.fillMaxSize()
+            ) {
+                YouTubePlayer(
+                    videoKey = videoKey,
+                    modifier = Modifier.fillMaxSize()
+                )
+
+                androidx.compose.material3.IconButton(
+                    onClick = { navController.popBackStack() },
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .align(androidx.compose.ui.Alignment.TopStart)
+                ) {
+                    androidx.compose.material3.Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back",
+                        tint = Color.White
+                    )
+                }
+            }
         }
 
     }
