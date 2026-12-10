@@ -45,6 +45,10 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:model"))
+    implementation(project(":core:network"))
+    implementation(project(":feature:genres"))
+
     //jetpack compose
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
