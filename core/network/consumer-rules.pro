@@ -1,16 +1,14 @@
-# proguard-rules.pro - OWASP Security
-# ✅ OWASP: Obfuscate sensitive data
--keepclassmembers class com.hamric.core.network.api.TmdbApi {
-    *;
+-keepattributes Signature
+-keepattributes *Annotation*
+
+-keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
+
+-keep,allowobfuscation,allowshrinking interface retrofit2.Call
+-keep,allowobfuscation,allowshrinking class retrofit2.Response
+-keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
+
+-keepclassmembers,allowobfuscation class * {
+    @com.google.gson.annotations.SerializedName <fields>;
 }
 
-# ✅ OWASP: Don't log sensitive data
--assumenosideeffects class android.util.Log {
-    public static *** d(...);
-    public static *** v(...);
-}
-
-# ✅ OWASP: Protect API key
--keep class com.hamric.core.network.BuildConfig {
-    *;
-}
+-keep class com.hamric.core.network.api.** { <fields>; }
