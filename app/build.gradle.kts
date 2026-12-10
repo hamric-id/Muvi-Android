@@ -49,6 +49,7 @@ dependencies {
     implementation(project(":core:network"))
     implementation(project(":feature:genres"))
     implementation(project(":feature:movies"))
+    implementation(project(":feature:details"))
 
     //jetpack compose
     implementation(platform(libs.androidx.compose.bom))
