@@ -29,4 +29,6 @@ include(":core:model")
 include(":core:database")
 include(":core:utility")
 include(":feature:genres")
+include(":feature:movies")
+
 
